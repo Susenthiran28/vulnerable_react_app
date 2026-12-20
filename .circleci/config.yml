@@ -1,0 +1,28 @@
+version: 2.1
+
+orbs:
+  vigilnz: vigilnz/vigilnz-scan@dev:release-test
+
+jobs:
+  verify-config:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run:
+          name: Verify configuration
+          command: echo "CircleCI configuration loaded successfully"
+
+workflows:
+  vigilnz-security-scan:
+    jobs:
+      - vigilnz/scan:
+          context: vigilnz-main
+          api_key_env: VIGILNZ_API_KEY_CIRCLE_CI
+          repository_url: "<< pipeline.git.repo_url >>"
+          scan_types: "sca"
+          environment: "development"
+          wait_for_completion: true
+          timeout_minutes: 30
+          poll_interval_seconds: 15
+          fail_on_severity: ""
+          fail_on_scan_error: true
