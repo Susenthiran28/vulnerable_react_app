@@ -20,7 +20,7 @@ workflows:
           api_key_env: VIGILNZ_API_KEY_CIRCLE_CI
           repository_url: "<< pipeline.git.repo_url >>"
           scan_types: "sca"
-          # environment: "development"
+          environment: "development"
           wait_for_completion: true
           timeout_minutes: 30
           poll_interval_seconds: 15
